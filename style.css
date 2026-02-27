@@ -75,15 +75,17 @@
 
      .btn {
          display: inline-block;
-         padding: 7px 20px;
+         padding: 8px 24px;
          background-color: var(--secondary-color);
          color: white;
          text-decoration: none;
-         border-radius: 20px;
+         border-radius: 50px;
          font-weight: 600;
+         font-size: 0.95rem;
          transition: all 0.3s ease;
          border: none;
          cursor: pointer;
+         white-space: nowrap;
      }
 
      .btn:hover {
@@ -141,6 +143,8 @@
          font-size: 1.5rem;
          margin-bottom: 0;
          color: var(--primary-color);
+         white-space: normal;
+         line-height: 1.2;
      }
 
      .logo span {
@@ -192,7 +196,7 @@
          background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1487958449943-2429e8be8625?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
          background-size: cover;
          background-position: center;
-         height: 100vh;
+         min-height: 100vh;
          display: flex;
          align-items: center;
          text-align: center;
@@ -519,23 +523,29 @@
          color: #bdc3c7;
          font-size: 0.9rem;
      }
-       /* ========== RESPONSIVE STYLES ========== */
 
-/* Large Devices (992px and below) */
+     /* 1. Large Screen Adjustments (1200px and below) */
+     @media (max-width: 1200px) {
+         .container {
+             width: 92%;
+         }
+     }
 
-   @media (max-width: 1024px) {
+     /* 2. iPads, Surface Pro, Google Nest Hub (992px - 1024px) */
+     @media (max-width: 1024px) {
          .nav-links {
              position: fixed;
              top: 0;
              right: -100%;
-             width: 70%;
+             width: 280px;
              height: 100vh;
              background-color: white;
              flex-direction: column;
              align-items: center;
              justify-content: center;
-             transition: right 0.4s ease;
-             box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+             transition: right 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+             box-shadow: -5px 0 25px rgba(0, 0, 0, 0.15);
+             z-index: 1001;
          }
 
          .nav-links.active {
@@ -543,273 +553,252 @@
          }
 
          .nav-links li {
-             margin: 20px 0;
+             margin: 12px 0;
+             width: 100%;
+             text-align: center;
+         }
+
+         .nav-links a {
+             font-size: 1.2rem;
+             display: block;
+             padding: 10px;
          }
 
          .hamburger {
              display: block;
-             position: relative;
+             font-size: 1.8rem;
+             color: var(--primary-color);
              z-index: 1002;
+             cursor: pointer;
+             flex-shrink: 0;
+             margin-left: 15px;
          }
 
          .hero-content h1 {
-             font-size: 2rem;
+             font-size: 3rem;
+         }
+
+         .services-grid,
+         .portfolio-grid {
+             grid-template-columns: repeat(2, 1fr);
          }
      }
-  @media (max-width: 992px) {
+
+     /* 3. Landscape Phones & Smaller Tablets (768px - 991px) */
+     @media (max-width: 991px) {
          .about-content {
              flex-direction: column;
+             gap: 30px;
          }
 
          .contact-container {
              flex-direction: column;
          }
+
+         .hero-content h1 {
+             font-size: 2.8rem;
+         }
      }
-/* Medium Devices (768px and below) */
-@media (max-width: 768px) {
-    .nav-links {
-        position: fixed;
-        top: 80px;
-        left: -100%;
-        width: 100%;
-        height: calc(100vh - 80px);
-        background-color: white;
-        flex-direction: column;
-        align-items: center;
-        justify-content: flex-start;
-        padding-top: 60px;
-        transition: left 0.3s ease;
-        z-index: 999;
-    }
-    
-    .nav-links.active {
-        left: 0;
-    }
-    
-    .nav-links li {
-        margin: 15px 0;
-    }
-    
-    .hamburger {
-        display: block;
-        z-index: 1000;
-    }
-    
-    .hero {
-        height: 80vh;
-        margin-top: 70px;
-    }
-    
-    .hero-content h1 {
-        font-size: 2.5rem;
-    }
-    
-    .hero-content p {
-        font-size: 1.1rem;
-        padding: 0 20px;
-    }
-    
-    h2 {
-        font-size: 1.8rem;
-    }
-    
-    section {
-        padding: 60px 0;
-    }
-    
-    .services-grid,
-    .portfolio-grid,
-    .products-grid {
-        grid-template-columns: 1fr;
-        gap: 20px;
-        margin-top: 30px;
-    }
-    
-    .portfolio-grid {
-        grid-template-columns: 1fr;
-    }
-    
-    .footer-content {
-        grid-template-columns: 1fr;
-        text-align: center;
-        gap: 40px;
-    }
-    .social-links{
-        justify-content: center;
-        align-items: center;
-    }
-    .footer-column h3::after {
-        left: 50%;
-        transform: translateX(-50%);
-    }
-    
-    .logo h1 {
-        font-size: 1.3rem;
-    }
-}
 
-/* Small Devices (576px and below) */
-@media (max-width: 576px) {
-    .container {
-        width: 95%;
-        padding: 0 10px;
-    }
-    
-    .hero {
-        height: 70vh;
-        margin-top: 60px;
-    }
-    
-    .hero-content h1 {
-        font-size: 2rem;
-        padding: 0 10px;
-    }
-    
-    .hero-content p {
-        font-size: 1rem;
-        padding: 0 15px;
-    }
-    
-    .hero-content .btn {
-        display: block;
-        margin: 10px auto;
-        width: 80%;
-        max-width: 250px;
-    }
-    
-    h2 {
-        font-size: 1.6rem;
-    }
-    
-    h3 {
-        font-size: 1.3rem;
-    }
-    
-    .btn {
-        padding: 10px 25px;
-        font-size: 0.9rem;
-    }
-    
-    .service-card,
-    .product-info,
-    .contact-info,
-    .contact-form {
-        padding: 20px;
-    }
-    
-    .about-text,
-    .about-img {
-        padding: 0 10px;
-    }
-    
-    .logo h1 {
-        font-size: 1.1rem;
-    }
-    
-    .logo img {
-        height: 35px;
-        width: 70px;
-    }
-    
-    .contact-form {
-        padding: 20px;
-    }
-    
-    .info-item {
-        flex-direction: column;
-        text-align: center;
-    }
-    
-    .info-icon {
-        margin-right: 0;
-        margin-bottom: 10px;
-    }
-}
+     /* 4. Large Phones (iPhone Plus/Max, Pixel XL, Galaxy Ultra) (577px - 767px) */
+     @media (max-width: 768px) {
+         section {
+             padding: 60px 0;
+         }
 
-/* Extra Small Devices (360px and below) */
-@media (max-width: 360px) {
-    .hero-content h1 {
-        font-size: 1.8rem;
-    }
-    
-    .hero-content p {
-        font-size: 0.9rem;
-    }
-    
-    .logo h1 {
-        font-size: 1rem;
-    }
-    
-    .logo img {
-        height: 30px;
-        width: 60px;
-        margin-right: 5px;
-    }
-    
-    .services-grid,
-    .portfolio-grid,
-    .products-grid {
-        grid-template-columns: 1fr;
-    }
-    
-    .service-card,
-    .product-card {
-        margin: 0 5px;
-    }
-    
-    .btn {
-        padding: 8px 20px;
-        font-size: 0.85rem;
-    }
-}
+         .hero {
+             height: 85vh;
+         }
 
-/* Tablet Landscape (1024px and below) */
-@media (max-width: 1024px) and (min-width: 769px) {
-    .nav-links li {
-        margin-left: 20px;
-    }
-    
-    .hero-content h1 {
-        font-size: 3rem;
-    }
-    
-    .services-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-    
-    .portfolio-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
+         .hero-content h1 {
+             font-size: 2.3rem;
+         }
 
-/* High-resolution displays */
-@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
-    .hero {
-        background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1487958449943-2429e8be8625?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80');
-    }
-}
+         .services-grid,
+         .portfolio-grid,
+         .products-grid {
+             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+         }
 
-/* Print styles */
-@media print {
-    .nav-links,
-    .hamburger,
-    .hero .btn,
-    .contact-form,
-    .social-links {
-        display: none !important;
-    }
-    
-    header {
-        position: static;
-    }
-    
-    .hero {
-        background: none !important;
-        color: black;
-        margin-top: 0;
-    }
-    
-    .hero-content h1 {
-        color: black;
-    }
-} 
+         .footer-content {
+             grid-template-columns: repeat(2, 1fr);
+         }
+
+         .footer-column {
+             text-align: center;
+         }
+
+         .footer-column h3::after {
+             left: 50%;
+             transform: translateX(-50%);
+         }
+
+         .social-links {
+             justify-content: center;
+         }
+     }
+
+     /* 5. Standard Phones (iPhone X/12/14 Pro, Galaxy S20, Pixel 7) (361px - 576px) */
+     @media (max-width: 576px) {
+         nav {
+             padding: 15px 0;
+         }
+
+         .logo img {
+             height: 35px;
+             width: auto;
+             flex-shrink: 0;
+         }
+
+         .logo h1 {
+             font-size: 0.95rem;
+             white-space: normal;
+             line-height: 1.1;
+         }
+
+         .hero-content h1 {
+             font-size: 1.8rem;
+         }
+
+         .hero-content p {
+             font-size: 1rem;
+         }
+
+         .btn {
+             width: auto;
+             margin: 8px 5px;
+         }
+
+         .contact-info,
+         .contact-form {
+             border-radius: 20px;
+             padding: 25px;
+         }
+
+         .contact-info h3 {
+             margin-left: 0;
+             text-align: left;
+         }
+
+         .info-item {
+             display: flex;
+             align-items: flex-start;
+             text-align: left;
+         }
+
+         .info-icon {
+             margin-right: 15px;
+             margin-bottom: 0;
+         }
+
+         .footer-content {
+             grid-template-columns: 1fr;
+         }
+     }
+
+     /* 6. Smaller Phones & Narrow Devices (iPhone 4/5/SE, Lumia) (281px - 360px) */
+     @media (max-width: 360px) {
+         .logo h1 {
+             font-size: 0.8rem;
+             white-space: normal;
+         }
+
+         .logo span,
+         .logo .and {
+             margin-right: 4px;
+         }
+
+         .hero-content h1 {
+             font-size: 1.6rem;
+         }
+
+         h2 {
+             font-size: 1.5rem;
+         }
+
+         .services-grid,
+         .portfolio-grid,
+         .products-grid {
+             grid-template-columns: 1fr;
+         }
+
+         .service-card {
+             padding: 20px;
+         }
+     }
+
+     /* 7. Ultra-Narrow Devices (JioPhone 2) (Below 280px) */
+     @media (max-width: 280px) {
+         .logo h1 {
+             display: none;
+             /* Hide text to avoid overlap on tiny screens */
+         }
+
+         .logo img {
+             margin-right: 0;
+         }
+
+         .hero-content h1 {
+             font-size: 1.3rem;
+         }
+
+         .hero-content p {
+             font-size: 0.85rem;
+         }
+
+         .about-text h3 {
+             font-size: 1.1rem;
+         }
+
+         .price {
+             font-size: 1rem;
+         }
+     }
+
+     /* Detects dual-screen or foldable postures (experimental CSS) */
+     @media (max-width: 540px) and (min-height: 720px) {
+         .hero {
+             height: 70vh;
+         }
+     }
+
+     /* 9. High-resolution displays */
+     @media (-webkit-min-device-pixel-ratio: 2),
+     (min-resolution: 192dpi) {
+         .hero {
+             background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1487958449943-2429e8be8625?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80');
+         }
+     }
+
+     /* 10. Print styles */
+     @media print {
+         header {
+             position: static;
+         }
+
+         .nav-links,
+         .hamburger,
+         .hero .btn,
+         .contact-form,
+         .social-links {
+             display: none !important;
+         }
+
+         .hero {
+             background: none !important;
+             color: black;
+             margin-top: 0;
+             height: auto;
+             padding: 20px 0;
+         }
+
+         .hero-content h1,
+         .hero-content p {
+             color: black;
+         }
+
+         section {
+             padding: 20px 0;
+             page-break-inside: avoid;
+         }
+     }
